@@ -1,0 +1,44 @@
+[gd_scene load_steps=3 format=3 uid="uid://cut6snd1vfju7"]
+
+[ext_resource type="Script" uid="uid://d30yqbu3hcpoe" path="res://UI/hud.gd" id="1_ne75i"]
+[ext_resource type="Texture2D" uid="uid://oi2drxxa1xxp" path="res://ASSETS/CORAZON (3).png" id="2_bytes"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_ne75i")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 920.0
+offset_bottom = 120.0
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_bytes")
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_bytes")
+stretch_mode = 5
+
+[node name="TextureRect3" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_bytes")
+stretch_mode = 5
+
+[node name="ScoreLabel" type="Label" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -308.0
+offset_top = 20.0
+offset_right = -70.0
+offset_bottom = 161.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.34901962, 0.3529412, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.9999508, 0.50234216, 0.43555906, 0)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 50
+text = "SCORE: 0"
+horizontal_alignment = 2

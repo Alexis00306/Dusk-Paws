@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://df40kbg4eqr8v"]
+
+[ext_resource type="Script" uid="uid://bkgull30frcmj" path="res://ESCENAS/escena_1.gd" id="1_gqs6y"]
+[ext_resource type="Texture2D" uid="uid://qnsofg3disea" path="res://ASSETS/INIICIO0.png" id="2_lriby"]
+[ext_resource type="Texture2D" uid="uid://di1w3202l4a5k" path="res://ASSETS/INICIO1 (2).png" id="3_d0lp8"]
+[ext_resource type="AudioStream" uid="uid://20jpaat5s7tp" path="res://ASSETS/night.mp3" id="4_lriby"]
+
+[node name="pantalla inicio" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_gqs6y")
+
+[node name="FondoSinTexto" type="TextureRect" parent="."]
+layout_mode = 1
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("2_lriby")
+
+[node name="FondoConTexto" type="TextureRect" parent="."]
+layout_mode = 1
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("3_d0lp8")
+
+[node name="TemporizadorParpadeo" type="Timer" parent="."]
+
+[node name="MusicaFondo" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_lriby")
+autoplay = true
+
+[connection signal="timeout" from="TemporizadorParpadeo" to="." method="_on_temporizador_parpadeo_timeout"]

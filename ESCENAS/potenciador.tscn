@@ -1,0 +1,52 @@
+[gd_scene load_steps=8 format=3 uid="uid://d3vf341ytnc8a"]
+
+[ext_resource type="Script" uid="uid://xxg18nqc5b7s" path="res://potenciador.gd" id="1_oj4o0"]
+[ext_resource type="Texture2D" uid="uid://b1u8m2rfmyrk6" path="res://ASSETS/atun.png" id="2_sygk5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6fpkt"]
+atlas = ExtResource("2_sygk5")
+region = Rect2(167, 0, 167, 149)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_snmkn"]
+atlas = ExtResource("2_sygk5")
+region = Rect2(501, 0, 167, 149)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2dlj0"]
+atlas = ExtResource("2_sygk5")
+region = Rect2(668, 0, 167, 149)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sygk5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6fpkt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_snmkn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2dlj0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6fpkt"]
+size = Vector2(75.5, 63)
+
+[node name="Potenciador" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_oj4o0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(151.25, 111.75)
+scale = Vector2(0.66766465, 0.647651)
+sprite_frames = SubResource("SpriteFrames_sygk5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(148, 118.5)
+shape = SubResource("RectangleShape2D_6fpkt")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
